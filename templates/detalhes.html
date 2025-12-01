@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes do Hemograma</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial, sans-serif; background: #f8f9fa; padding: 20px; }
+        .container { background: #fff; padding: 20px; border-radius: 10px; max-width: 700px; margin: auto; }
+        h1 { color: #007bff; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 8px 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        tr:hover { background: #f1f1f1; }
+        .voltar { display: inline-block; margin-top: 20px; background: #007bff; color: #fff;
+                  padding: 10px 15px; border-radius: 5px; text-decoration: none; }
+        .voltar:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Detalhes do Hemograma</h1>
+
+    <h3>📄 Arquivo: {{ nome_arquivo }}</h3>
+
+    {% if h.paciente %}
+    <p><strong>Nome:</strong> {{ h.paciente.nome or '—' }}</p>
+    <p><strong>Idade:</strong> {{ h.paciente.idade or '—' }}</p>
+    <p><strong>Sexo:</strong> {{ h.paciente.sexo or '—' }}</p>
+    {% endif %}
+
+    <table>
+        <tr><th>Parâmetro</th><th>Valor</th></tr>
+        {% for chave, valor in h.items() %}
+            {% if chave not in ['paciente', 'resultado_geral', 'achados'] %}
+            <tr><td>{{ chave }}</td><td>{{ valor }}</td></tr>
+            {% endif %}
+        {% endfor %}
+    </table>
+
+    {% if h.resultado_geral %}
+        <h3 style="color:#007bff; margin-top:20px;">Resultado geral:</h3>
+        <p>{{ h.resultado_geral }}</p>
+    {% endif %}
+
+    {% if h.achados %}
+        <h3 style="color:#dc3545;">Achados:</h3>
+        <ul>
+            {% for a in h.achados %}
+            <li>{{ a }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <a class="voltar" href="{{ url_for('index') }}">← Voltar</a>
+</div>
+</body>
+</html>

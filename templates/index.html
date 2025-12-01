@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Banco de Hemogramas</title>
+  <style>
+    body { font-family: Arial; margin: 30px; background: #f9f9f9; }
+    h1 { color: #444; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+    th { background: #eee; }
+    .ok { color: green; }
+    .alerta { color: red; font-weight: bold; }
+    .upload-box {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 10px;
+      width: 400px;
+      margin-bottom: 20px;
+    }
+    input[type=file] { width: 100%; margin-bottom: 10px; }
+    button {
+      background: #4CAF50;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #45a049; }
+    .sidebar { margin-top:40px; padding:10px; }
+  </style>
+</head>
+<body>
+  <h1>Banco de Hemogramas</h1>
+
+  <div class="upload-box">
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <label><strong>Enviar novo hemograma (PDF):</strong></label><br>
+      <input type="file" name="arquivo" accept=".pdf" required>
+      <button type="submit">📄 Avaliar Hemograma</button>
+    </form>
+  </div>
+
+  <table>
+    <tr>
+      <th>Paciente</th>
+      <th>Sexo</th>
+      <th>Hemoglobina</th>
+      <th>Hematócrito</th>
+      <th>RBC</th>
+      <th>VCM</th>
+      <th>HCM</th>
+      <th>CHCM</th>
+      <th>RDW</th>
+      <th>Reticulócitos</th>
+      <th>Resultado Geral</th>
+      <th>Detalhes</th>
+    </tr>
+    {% for h in hemogramas %}
+    <tr>
+      <td>{{ h.paciente }}</td>
+      <td>{{ h.sexo }}</td>
+      <td>{{ h.hemoglobina }}</td>
+      <td>{{ h.hematocrito }}</td>
+      <td>{{ h.rbc }}</td>
+      <td>{{ h.vcm }}</td>
+      <td>{{ h.hcm }}</td>
+      <td>{{ h.chcm }}</td>
+      <td>{{ h.rdw }}</td>
+      <td>{{ h.reticulocitos }}</td>
+      <td class="{{ 'alerta' if 'anemia' in h.resultado_geral.lower() else 'ok' }}">{{ h.resultado_geral }}</td>
+      <td><a href="/detalhes/{{ h.arquivo }}">Ver</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div class="sidebar">
+    <h2>Gráficos dos parâmetros</h2>
+    <a href="/graficos">Ver gráficos</a>
+  </div>
+
+</body>
+</html>

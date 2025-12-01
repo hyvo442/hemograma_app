@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gráfico - {{ parametro }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f7;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 900px;
+            margin: auto;
+            box-shadow: 0 0 12px rgba(0,0,0,0.12);
+        }
+        img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.25);
+        }
+        a {
+            text-decoration: none;
+            color: #0077cc;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Gráfico de {{ parametro.upper() }}</h2>
+        <img src="data:image/png;base64,{{ img_base64 }}">
+        <br><br>
+        <a href="/graficos">← Voltar</a>
+    </div>
+</body>
+</html>
